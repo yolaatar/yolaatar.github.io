@@ -1,0 +1,32 @@
+---
+import Heading from './Heading.astro';
+import Doodle from './Doodle.astro';
+import { site, bold } from '../lib/data';
+const { about } = site;
+---
+<section id="about" class="section wrap" aria-labelledby="about-title">
+  <div class="split">
+    <Heading id="about-title" text={about.title} />
+    <div class="bio">
+      {about.bio.map((p) => <p set:html={bold(p)} />)}
+      {about.phd.show && <p set:html={bold(about.phd.text)} />}
+    </div>
+  </div>
+  <div class="split likes">
+    <h3>{about.likesTitle}</h3>
+    <ul role="list">
+      {about.likes.map((l) => (
+        <li>
+          <Doodle name={l.icon} />
+          <div><strong>{l.title}</strong><p class="soft">{l.text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .bio { display: grid; gap: 1.1rem; max-width: 64ch; font-size: 1.15rem; }
+  .likes { margin-top: 4rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1.8rem 2rem; }
+  li { display: flex; gap: 1rem; align-items: center; line-height: 1.4; }
+</style>

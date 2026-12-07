@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data';
+---
+<Base title={site.ui.notFoundTitle} noindex>
+  <div class="wrap section">
+    <h1>{site.ui.notFoundTitle}</h1>
+    <p>{site.ui.notFoundText} <a href="/">{site.ui.notFoundLink}</a></p>
+  </div>
+</Base>
+<style>
+  h1 { margin-bottom: 1rem; font-size: var(--step-2); }
+</style>

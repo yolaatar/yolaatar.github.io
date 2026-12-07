@@ -1,0 +1,4 @@
+# Dated one-liners, newest first. While this list is empty the News strip is hidden.
+# TODO(youssef): confirm news items and dates, then replace [] with entries like:
+# - { date: "Month 2026", text: "Short sentence about what happened.", url: "" }
+[]

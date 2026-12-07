@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Heading from './Heading.astro';
+import Todo from './Todo.astro';
+import { site, publications, news, isTodo, isVisible } from '../lib/data';
+import { asset } from '../lib/images';
+
+const compact = publications.length > 6;
+const papers = publications.map((p) => ({
+  ...p,
+  picture: compact ? undefined : asset('publications', p.image),
+  authors: p.authors.filter((a) => isVisible(a.name)),
+  links: p.links.filter((l) => isVisible(l.url)),
+}));
+---
+<section id="publications" class="section wrap split" aria-labelledby="publications-title">
+  <Heading id="publications-title" text={site.publications.title} />
+  <div>
+    {news.length > 0 && (
+      <div class="news">
+        <h3>{site.ui.newsTitle}</h3>
+        <dl>{news.slice(0, 5).map((n) => <div><dt class="soft">{n.date}</dt><dd>{n.url ? <a href={n.url}>{n.text}</a> : n.text}</dd></div>)}</dl>
+      </div>
+    )}
+    <ul role="list" class:list={['papers', { compact }]}>
+      {papers.map((p) => (
+        <li class:list={[{ pictured: p.picture }]}>
+          {p.picture && <Image src={p.picture} alt={p.imageAlt ?? ''} widths={[300, 600]} sizes="(min-width: 40rem) 15rem, 92vw" class="teaser" />}
+          <div class="body">
+            <p class="row small"><span>{p.venue} {p.year}</span>{p.status && <span class="badge">{p.status}</span>}</p>
+            <h3>{isTodo(p.title) ? <Todo text={p.title} /> : p.title}</h3>
+            <p class="soft">{p.authors.map((a, i) => <>{i > 0 && ', '}{a.me ? <strong class="me">{a.name}</strong> : isTodo(a.name) ? <Todo text={a.name} /> : a.name}</>)}</p>
+            {(p.links.length > 0 || p.bibtex) && (
+              <p class="row buttons">
+                {p.links.map((l) => <a class="btn" href={l.url} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>)}
+                {p.bibtex && <button class="btn" type="button" data-bibtex={p.bibtex} data-copied={site.ui.copied} data-failed={site.ui.copyFailed} aria-live="polite">BibTeX</button>}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .news { margin-bottom: 2.5rem; }
+  dl { margin-top: 0.6rem; }
+  dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 0.45rem; border-top: 1px solid var(--line); }
+  .papers { display: grid; gap: 1.5rem; }
+  li { display: grid; overflow: hidden; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--raised); }
+  @media (min-width: 40rem) { .pictured { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .teaser { width: 100%; height: 100%; max-height: 18rem; object-fit: cover; }
+  .body { display: grid; align-content: start; gap: 0.5rem; padding: clamp(1.2rem, 3vw, 1.8rem); }
+  .badge { padding: 0.05rem 0.7rem; border: 1.5px solid var(--axon-ink); border-radius: 999px; color: var(--axon-ink); font-weight: 600; }
+  .me { color: var(--ink); background: linear-gradient(var(--myelin), var(--myelin)) 0 100% / 100% 2px no-repeat; font-weight: 650; }
+  .buttons { margin-top: 0.5rem; }
+  .compact { gap: 0; }
+  .compact li { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  .compact .body { padding-inline: 0; }
+</style>
+<script>
+  for (const b of document.querySelectorAll<HTMLElement>('[data-bibtex]')) {
+    b.addEventListener('click', async () => {
+      const ok = await navigator.clipboard.writeText(b.dataset.bibtex!).then(() => true, () => false);
+      b.textContent = (ok ? b.dataset.copied : b.dataset.failed)!;
+      setTimeout(() => (b.textContent = 'BibTeX'), 1600);
+    });
+  }
+</script>

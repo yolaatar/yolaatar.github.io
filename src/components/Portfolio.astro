@@ -1,0 +1,98 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Heading from './Heading.astro';
+import Cover from './Cover.astro';
+import Lightbox from './Lightbox.astro';
+import { site } from '../lib/data';
+import { drawings, onlyPlaceholders } from '../lib/images';
+
+const t = site.portfolio;
+const sizes = '(min-width: 72rem) 21rem, (min-width: 42rem) 45vw, 92vw';
+const projects = (await getCollection('portfolio', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const tiles = await Promise.all(
+  drawings.map(async (d) => ({
+    ...d,
+    full: (await getImage({ src: d.image, width: Math.min(d.image.width, 2000), format: 'webp' })).src,
+  })),
+);
+---
+<section id="portfolio" class="section wrap" aria-labelledby="portfolio-title">
+  <div class="top">
+    <Heading id="portfolio-title" text={t.title} />
+    <div class="row filters" role="group" aria-label={t.filterLabel}>
+      {Object.entries(t.filters).map(([key, label]) => (
+        <button class="btn" type="button" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>{label}</button>
+      ))}
+    </div>
+  </div>
+
+  <div data-group="projects">
+    <h3 class="sr">{t.projectsTitle}</h3>
+    <ul role="list" class="grid">
+      {projects.map((p) => (
+        <li class="card">
+          <div class="frame"><Cover project={p} sizes={sizes} /></div>
+          <h4><a href={`/portfolio/${p.id}/`}>{p.data.title}</a></h4>
+          <p>{p.data.summary}</p>
+          <p class="small soft">{p.data.tags.join(', ')}</p>
+          {p.data.links.length > 0 && (
+            <p class="row small links">{p.data.links.map((l) => <a href={l.url} aria-label={`${l.label}: ${p.data.title}`}>{l.label}</a>)}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div data-group="drawings" class="drawings">
+    <h3>{t.drawingsTitle}</h3>
+    {onlyPlaceholders && <p class="soft">{t.drawingsPlaceholder}</p>}
+    <ul role="list" class="masonry" id="drawings">
+      {tiles.map((d) => (
+        <li>
+          <a href={d.full} aria-label={`${site.ui.openDrawing} ${d.title}`} data-title={d.title} data-details={d.details} data-alt={d.alt}>
+            <Image src={d.image} alt={d.alt} widths={[320, 480, 720]} sizes="(min-width: 72rem) 22rem, (min-width: 56rem) 30vw, 46vw" loading="lazy" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<Lightbox />
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 2.5rem; }
+  .filters { display: none; }
+  :global(.js) .filters { display: flex; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 3rem 2rem; }
+  .card { position: relative; display: grid; align-content: start; gap: 0.45rem; }
+  .frame { overflow: hidden; margin-bottom: 0.5rem; border: 2px solid var(--ink); border-radius: var(--radius); transition: translate 0.2s, box-shadow 0.2s; }
+  .card:hover .frame { translate: -3px -3px; box-shadow: 5px 5px 0 var(--axon); }
+  h4 a { color: inherit; text-decoration: none; }
+  h4 a::after { content: ''; position: absolute; inset: 0; }
+  .card:hover h4 a { text-decoration: underline 2px var(--myelin); }
+  .links { position: relative; z-index: 1; gap: 1rem; width: fit-content; }
+  .links a { padding-block: 0.3rem; font-weight: 550; }
+  .drawings { margin-top: 4.5rem; }
+  .drawings[data-only] { margin-top: 0; }
+  .drawings h3 + p { margin-top: 0.3rem; }
+  .masonry { columns: 2; column-gap: 1.25rem; }
+  @media (min-width: 56rem) { .masonry { columns: 3; } }
+  .drawings .masonry { padding-top: 1.5rem; }
+  .masonry li { break-inside: avoid; padding-bottom: 1.25rem; }
+  .masonry a { display: block; cursor: zoom-in; }
+  .masonry :global(img) { width: 100%; height: auto; background: var(--raised); border-radius: 3px; }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLElement>('[data-filter]');
+  const groups = document.querySelectorAll<HTMLElement>('[data-group]');
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+      for (const g of groups) {
+        g.hidden = f !== 'all' && g.dataset.group !== f;
+        g.toggleAttribute('data-only', f !== 'all');
+      }
+    });
+  }
+</script>

@@ -1,0 +1,88 @@
+---
+import { site } from '../lib/data';
+const base = Astro.url.pathname === '/' ? '' : '/';
+---
+<header>
+  <div class="wrap bar">
+    <a class="name" href={`${base}#home`}>{site.name}</a>
+    <nav id="nav" aria-label="Main">
+      {site.nav.map((n) => <a href={`${base}#${n.id}`} data-nav={n.id}>{n.label}</a>)}
+    </nav>
+    <button class="icon theme" type="button" aria-label={site.ui.theme} title={site.ui.theme}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" /></svg>
+    </button>
+    <button class="icon menu" type="button" aria-expanded="false" aria-controls="nav" aria-label={site.ui.menu}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7c6-1 12 1 18 0M3 12.5c6 1 12-1 18 0M3 18c6-1 12 1 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+</header>
+<style>
+  header { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; min-height: var(--header); gap: 0.5rem; }
+  .name { margin-right: auto; padding-block: 0.6rem; font: 700 1.1rem var(--display); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 0.2rem; }
+  nav a { padding: 0.5rem 0.7rem; color: var(--ink-soft); font-size: 0.95rem; font-weight: 500; text-decoration: none; background: linear-gradient(var(--myelin), var(--myelin)) center 85% / 0 3px no-repeat; transition: background-size 0.2s, color 0.15s; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current] { color: var(--ink); background-size: calc(100% - 1.4rem) 3px; }
+  .icon { display: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; border-radius: 50%; }
+  :global(.js) .theme { display: grid; }
+  @media (max-width: 55.99rem) {
+    .bar { flex-wrap: wrap; }
+    :global(.js) .menu { display: grid; margin-right: -0.6rem; }
+    nav { order: 9; width: 100%; flex-wrap: wrap; padding-bottom: 0.8rem; }
+    :global(.js) nav { display: none; }
+    :global(.js) nav.open { display: grid; }
+    nav.open a { padding: 0.7rem 0; font-size: 1.1rem; background-position: left 85%; }
+    nav.open a[aria-current] { background-size: 2rem 3px; }
+  }
+</style>
+<script>
+  const root = document.documentElement;
+
+  document.querySelector('.theme')!.addEventListener('click', () => {
+    const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  });
+
+  const nav = document.querySelector<HTMLElement>('#nav')!;
+  const menu = document.querySelector<HTMLElement>('.menu')!;
+  const setMenu = (open: boolean) => {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+  });
+
+  // Highlight the section being read. Other pages only contain the footer, so they are left alone.
+  const items = [...nav.querySelectorAll<HTMLElement>('[data-nav]')].flatMap((link) => {
+    const section = document.getElementById(link.dataset.nav!);
+    return section ? [{ link, section }] : [];
+  });
+  if (items.length > 1) {
+    // A clicked link stays highlighted until the next manual scroll: the last sections
+    // are too short to reach the top of the window.
+    let clicked: (typeof items)[number] | undefined;
+    for (const i of items) i.link.addEventListener('click', () => { clicked = i; queue(); });
+    for (const event of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+      addEventListener(event, () => { clicked = undefined; }, { passive: true });
+    }
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
+      const current = clicked ?? (atEnd ? items.at(-1) : items.filter((i) => i.section.getBoundingClientRect().top <= innerHeight * 0.35).at(-1));
+      for (const i of items) {
+        if (i === current) i.link.setAttribute('aria-current', 'true');
+        else i.link.removeAttribute('aria-current');
+      }
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    queue();
+  }
+</script>

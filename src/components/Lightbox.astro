@@ -1,0 +1,78 @@
+---
+import { site } from '../lib/data';
+const { ui, portfolio } = site;
+---
+<dialog id="lightbox" aria-label={portfolio.drawingsTitle}>
+  <figure>
+    <div class="stage"></div>
+    <figcaption aria-live="polite"><strong></strong> <span class="details"></span> <span class="count"></span></figcaption>
+  </figure>
+  <button type="button" class="prev" aria-label={ui.previous}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" /></svg></button>
+  <button type="button" class="next" aria-label={ui.next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
+  <button type="button" class="close" aria-label={ui.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg></button>
+</dialog>
+<style>
+  dialog { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: var(--paper); color: var(--ink); touch-action: pan-y pinch-zoom; overscroll-behavior: contain; }
+  figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; }
+  .stage { min-height: 0; padding: 4.2rem clamp(0.75rem, 6vw, 5rem) 0.5rem; }
+  .stage :global(img) { width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+  figcaption { min-height: 4rem; padding: 0.8rem 4.5rem 1.6rem; text-align: center; }
+  .details, .count { margin-left: 0.5rem; color: var(--ink-soft); }
+  button { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); }
+  button:hover { background: var(--ink); color: var(--paper); }
+  svg { width: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .close { top: 0.7rem; right: 0.8rem; }
+  .prev { left: 0.8rem; bottom: 0.8rem; }
+  .next { right: 0.8rem; bottom: 0.8rem; }
+  @media (min-width: 48rem) { .prev, .next { bottom: 50%; } }
+  :global(html:has(dialog[open])) { overflow: hidden; scrollbar-gutter: stable; }
+</style>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const stage = box.querySelector('.stage')!;
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('#drawings a')];
+  let at = 0;
+
+  function show(i: number) {
+    at = (i + items.length) % items.length;
+    const { title = '', details = '', alt = '' } = items[at].dataset;
+    const img = new Image();
+    img.src = items[at].href;
+    img.alt = alt;
+    img.draggable = false;
+    stage.replaceChildren(img);
+    box.querySelector('strong')!.textContent = title;
+    box.querySelector('.details')!.textContent = details;
+    box.querySelector('.count')!.textContent = `${at + 1} / ${items.length}`;
+    // Fetch the neighbours early so moving feels instant.
+    for (const n of [at + 1, at - 1]) new Image().src = items[(n + items.length) % items.length].href;
+  }
+
+  items.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(i);
+      box.showModal();
+    }),
+  );
+  box.querySelector('.close')!.addEventListener('click', () => box.close());
+  box.querySelector('.prev')!.addEventListener('click', () => show(at - 1));
+  box.querySelector('.next')!.addEventListener('click', () => show(at + 1));
+  box.addEventListener('close', () => items[at].focus());
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+
+  // Swipe, ignoring pinches and panning while zoomed in.
+  let start: Touch | null = null;
+  box.addEventListener('touchstart', (e) => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (!start || (visualViewport?.scale ?? 1) > 1.05) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+  });
+</script>

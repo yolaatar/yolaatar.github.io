@@ -1,0 +1,6 @@
+---
+import { showTodos } from '../lib/data';
+interface Props { text: string }
+const { text } = Astro.props;
+---
+{showTodos && <mark class="todo">{text}</mark>}

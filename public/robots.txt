@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yolaatar.github.io/sitemap-index.xml

@@ -1,0 +1,93 @@
+# Every piece of general copy on the site lives here.
+# Any value starting with TODO(youssef) is shown as a sticky note in `npm run dev`
+# and hidden from the production build, so the live site never shows half-done text.
+
+name: Youssef Laatar # TODO(youssef): confirm the full name (taken from your public GitHub profile)
+description: Youssef Laatar, ML researcher at NeuroPoly (Polytechnique Montreal), co-founder of Erudi, and someone who draws.
+location: Based in Montreal
+
+nav:
+  - { id: home, label: Home }
+  - { id: about, label: About }
+  - { id: path, label: Path }
+  - { id: portfolio, label: Portfolio }
+  - { id: publications, label: Publications }
+  - { id: cv, label: CV }
+  - { id: contact, label: Contact }
+
+ui:
+  skip: Skip to content
+  menu: Menu
+  theme: Switch between light and dark mode
+  close: Close
+  previous: Previous drawing
+  next: Next drawing
+  back: Back to portfolio
+  readMore: Read more
+  copied: Copied
+  copyFailed: Copy failed
+  newsTitle: News
+  comingSoon: coming soon
+  lastUpdated: Last updated
+  openDrawing: "Open drawing:"
+  notFoundTitle: Nothing drawn here yet
+  notFoundText: This page does not exist.
+  notFoundLink: Go to the home page
+
+hero:
+  greeting: Hi, I’m Youssef
+  # TODO(youssef): pick a tagline. Alternatives:
+  #   "I teach computers to see, and I draw what I see."
+  #   "Teaching machines to look closely. Drawing to do the same."
+  tagline: ML researcher, startup co-founder, and someone who draws.
+  # TODO(youssef): headshot. Put it in src/assets/profile/ and write its filename here, e.g. me.jpg
+  photo: ""
+  photoAlt: Portrait of Youssef
+  doodleNote: A doodled nerve, seen end on. Run over the fibres to colour them in. My research does the same on real microscope images.
+
+about:
+  title: About
+  # **double asterisks** make a word bold.
+  bio:
+    - I’m a research master’s student in computer engineering at **Polytechnique Montreal**, in the **NeuroPoly Lab** (affiliated with **Mila**), supervised by **Prof. Julien Cohen-Adad**. It’s a double degree with **INSA Lyon**.
+    - I work on **segmenting axons and myelin in electron microscopy images**, whatever resolution they were taken at. I contribute to the open-source **AxonDeepSeg** ecosystem and collaborate with labs at Harvard, Cambridge, and NYU. Beyond that, I’m drawn to **generative and visual AI**, from diffusion and flow models to world models and self-supervised learning.
+    - I also co-founded **Erudi**, an AI startup. I’m originally from Tunisia, I live in Montreal, and I speak French and English.
+  # TODO(youssef): confirm you want the "open to PhD" line, then set show to true.
+  phd:
+    show: false
+    text: I finish my master’s around August 2027 and I’m looking at PhD programs in AI.
+  likesTitle: Things I like
+  # TODO(youssef): confirm which of these go public and rewrite them in your own voice.
+  # Available icons: pencil, gamepad, noise, ball, pan, keycap, bottle
+  likes:
+    - { icon: pencil, title: Drawing, text: "Half of why I ended up in visual AI." }
+    - { icon: gamepad, title: Video games, text: "The other half." }
+    - { icon: noise, title: Generative AI, text: "Pictures out of noise still feel like magic." }
+    - { icon: ball, title: Tennis and football, text: "To play or to watch." }
+    - { icon: pan, title: Cooking, text: "Experiments with faster feedback." }
+    - { icon: keycap, title: Mechanical keyboards, text: "Yes, the sound matters." }
+    - { icon: bottle, title: Fragrances, text: "The one thing here you can’t see." }
+
+path:
+  title: Path
+
+portfolio:
+  title: Portfolio
+  filterLabel: Filter the portfolio
+  filters: { all: All, projects: Projects, drawings: Drawings }
+  projectsTitle: Projects
+  drawingsTitle: Drawings
+  # Shown only while src/content/portfolio/drawings contains nothing but placeholders.
+  drawingsPlaceholder: Scans on their way. These tiles are placeholders.
+
+publications:
+  title: Publications
+
+cv:
+  title: CV
+  text: The long version, as a PDF.
+
+contact:
+  title: Contact
+  text: Want to talk about research, a project, or a drawing? Write to me.
+  textNoEmail: Want to talk about research, a project, or a drawing? Find me here.

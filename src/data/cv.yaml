@@ -1,0 +1,4 @@
+# TODO(youssef): drop your PDFs in public/cv/ and adjust the labels.
+# A button stays disabled until its file exists.
+- { label: Academic CV (EN), file: cv-academic-en.pdf }
+- { label: CV (FR), file: cv-fr.pdf }

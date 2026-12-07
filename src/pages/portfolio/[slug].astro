@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import { site } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('portfolio', (p) => !p.data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, tags, links } = project.data;
+---
+<Base title={title} description={summary}>
+  <article class="wrap">
+    <a class="back" href="/#portfolio">{site.ui.back}</a>
+    <h1>{title}</h1>
+    <p class="summary">{summary}</p>
+    <div class="row meta">
+      {links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
+      <span class="small soft">{tags.join(', ')}</span>
+    </div>
+    <div class="frame"><Cover project={project} sizes="(min-width: 59rem) 54rem, 92vw" eager /></div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  article { max-width: 59rem; padding-block: clamp(2rem, 5vw, 4rem) 2rem; }
+  .back { display: inline-block; padding-block: 0.5rem; }
+  h1 { margin-top: 1rem; font-size: clamp(2.4rem, 1.8rem + 3vw, 4rem); font-weight: 750; letter-spacing: -0.035em; }
+  .summary { max-width: 46ch; margin-block: 0.9rem 1.5rem; font-size: 1.3rem; line-height: 1.45; }
+  .meta { gap: 0.8rem; }
+  .frame { margin-block: 2.5rem; overflow: hidden; border: 2px solid var(--ink); border-radius: var(--radius); }
+  .prose { max-width: 65ch; font-size: 1.1rem; }
+</style>

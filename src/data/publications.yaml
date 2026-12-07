@@ -1,0 +1,35 @@
+# Newest first. Copy a block to add a paper. Cards become a compact list past 6 entries.
+#   me: true    highlights that author as you
+#   status:     badge text (Submitted, Accepted, Published, Preprint...), optional
+#   image:      filename inside src/assets/publications/ (optional)
+#   links:      empty ones are hidden
+#   bibtex:     paste the entry after "bibtex: |" to get a copy button
+- title: Multi-resolution data augmentation for EM segmentation # TODO(youssef): exact title
+  authors:
+    - { name: Youssef Laatar, me: true }
+    - { name: "TODO(youssef): co-authors" }
+  venue: MIDL
+  year: 2027
+  status: Submitted # TODO(youssef): confirm it has been submitted
+  image: "" # TODO(youssef): teaser figure
+  imageAlt: ""
+  links:
+    - { label: arXiv, url: "" } # TODO(youssef): arXiv link, after submission
+    - { label: PDF, url: "" }
+    - { label: Code, url: "" }
+  bibtex: ""
+
+# Hidden from the production build until the title is filled in.
+- title: "TODO(youssef): co-authored paper (title, authors, venue, year, links)"
+  authors:
+    - { name: First Author }
+    - { name: Youssef Laatar, me: true }
+  venue: Venue
+  year: 2026
+  status: ""
+  image: ""
+  imageAlt: ""
+  links:
+    - { label: arXiv, url: "" }
+    - { label: Code, url: "" }
+  bibtex: ""

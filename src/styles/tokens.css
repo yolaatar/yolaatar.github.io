@@ -1,0 +1,35 @@
+/* All colours, fonts and spacing. light-dark(light value, dark value). */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f6f7fa, #13151c);
+  --raised: light-dark(#ffffff, #1c1f29);
+  --ink: light-dark(#15171c, #eef0f6);
+  --ink-soft: light-dark(#4d525f, #a9afbf);
+  --line: light-dark(#d5d9e3, #343947);
+
+  /* Axon blue and myelin red: the two labels of the research, as marker pens. */
+  --axon: light-dark(#2f52e0, #7f9bff);
+  --axon-ink: light-dark(#2744c4, #9db2ff);
+  --myelin: light-dark(#f2574a, #e8695d);
+  --on-axon: light-dark(#ffffff, #13151c);
+  --note: light-dark(#fff1a8, #4c4310);
+
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --step--1: 0.9rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: clamp(2rem, 1.6rem + 1.6vw, 2.7rem);
+  --step-3: clamp(3.2rem, 2rem + 5.6vw, 6.4rem);
+
+  --section: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --page: 72rem;
+  --edge: clamp(1.15rem, 4vw, 2.5rem);
+  --header: 4rem;
+  --radius: 10px;
+  --wobble: 53% 47% 51% 49% / 48% 53% 47% 52%;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

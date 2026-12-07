@@ -1,0 +1,20 @@
+---
+import { existsSync } from 'node:fs';
+import Heading from './Heading.astro';
+import { site, cvs } from '../lib/data';
+const files = cvs.map((c) => ({ ...c, ready: existsSync(`public/cv/${c.file}`) }));
+---
+<section id="cv" class="section wrap split" aria-labelledby="cv-title">
+  <Heading id="cv-title" text={site.cv.title} />
+  <div>
+    <p class="text">{site.cv.text}</p>
+    <div class="row">
+      {files.map((c) => c.ready
+        ? <a class="btn" href={`/cv/${c.file}`} download>{c.label}</a>
+        : <button class="btn" type="button" disabled>{c.label}, {site.ui.comingSoon}</button>)}
+    </div>
+  </div>
+</section>
+<style>
+  .text { margin-bottom: 1.2rem; font-size: 1.15rem; }
+</style>

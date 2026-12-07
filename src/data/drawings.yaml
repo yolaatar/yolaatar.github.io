@@ -1,0 +1,9 @@
+# Optional details for images in src/content/portfolio/drawings/.
+# An image works without an entry here: its filename becomes its title.
+# order: lower numbers come first. date and medium are optional.
+# - { file: cat.jpg, title: Cat on a chair, alt: "Pencil sketch of a cat asleep on a chair", date: "2026", medium: Pencil, order: 1 }
+# TODO(youssef): scans or photos of your drawings
+- { file: placeholder-1.png, title: Placeholder 1, alt: Placeholder tile with a loose pencil scribble, order: 1 }
+- { file: placeholder-2.png, title: Placeholder 2, alt: Placeholder tile with a loose pencil scribble, order: 2 }
+- { file: placeholder-3.png, title: Placeholder 3, alt: Placeholder tile with a loose pencil scribble, order: 3 }
+- { file: placeholder-4.png, title: Placeholder 4, alt: Placeholder tile with a loose pencil scribble, order: 4 }
