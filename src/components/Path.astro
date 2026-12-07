@@ -1,13 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Heading from './Heading.astro';
+import Mark from './Mark.astro';
 import Todo from './Todo.astro';
 import { site, steps, isTodo, showTodos } from '../lib/data';
-import { asset } from '../lib/images';
 
 const rows = steps.map((s) => ({
   ...s,
-  logoImage: asset('logos', s.logo),
   when: isTodo(s.dates) ? (s.fallbackDates ?? '') : s.dates,
   todo: isTodo(s.dates) && showTodos ? s.dates : '',
 }));
@@ -17,8 +15,8 @@ const rows = steps.map((s) => ({
   <ol role="list">
     {rows.map((s) => (
       <li>
-        <span class="mark" aria-hidden="true">{s.logoImage ? <Image src={s.logoImage} alt="" widths={[104, 208, 312]} sizes="6.5rem" /> : s.mark}</span>
-        <div>
+        <div class="badge"><Mark name={s.place} logo={s.logo} mark={s.mark} colors={s.colors} /></div>
+        <div class="text">
           {(s.when || s.todo) && <p class="small soft">{s.when} {s.todo && <Todo text={s.todo} />}</p>}
           <h3>{isTodo(s.title) ? <Todo text={s.title} /> : s.title}</h3>
           <p class="place">{s.place}</p>
@@ -31,14 +29,12 @@ const rows = steps.map((s) => ({
 <style>
   /* The line is a nerve fibre seen from the side: myelin sheaths, with a gap at each step. */
   ol { --plate: 6.5rem; }
-  @media (max-width: 30rem) { ol { --plate: 4.6rem; } }
+  @media (max-width: 30rem) { ol { --plate: 5.2rem; } }
   li { position: relative; display: grid; grid-template-columns: var(--plate) minmax(0, 1fr); gap: 1.4rem; padding-bottom: 3rem; }
   li:last-child { padding-bottom: 0; }
   li:not(:last-child)::before, li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--plate) / 2); translate: -50% 0; }
-  li:not(:last-child)::before { top: calc(var(--plate) * 7 / 13); bottom: 0; width: 2px; background: var(--ink); }
-  li:not(:last-child)::after { top: calc(var(--plate) * 7 / 13 + 0.8rem); bottom: 0.8rem; width: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--myelin); }
-  .mark { display: grid; place-items: center; width: var(--plate); aspect-ratio: 13 / 7; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px; background: var(--raised); font: 700 1rem var(--display); }
-  .mark :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  li:not(:last-child)::before { top: var(--plate); bottom: 0; width: 2px; background: var(--ink); }
+  li:not(:last-child)::after { top: calc(var(--plate) + 0.8rem); bottom: 0.8rem; width: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--myelin); }
   .place { margin-block: 0.15rem 0.35rem; font-weight: 600; }
-  li > div { max-width: 60ch; }
+  .text { padding-top: 0.6rem;  max-width: 60ch; }
 </style>

@@ -1,0 +1,33 @@
+---
+// A school or company drawn as a nerve fibre: its colours are the myelin, its lettering sits in the middle.
+import { asset } from '../lib/images';
+import { blob, hash, random } from '../lib/cells';
+
+interface Props { name: string; logo?: string; mark: string; colors?: string[] }
+const { name, logo, mark, colors = [] } = Astro.props;
+const image = asset('logos', logo);
+const bands = colors.length ? colors : ['var(--myelin)'];
+const rand = random(hash(name));
+const outer = blob(50, 50, 48, rand, 0.05, 10);
+const inner = blob(50, 50, 37, rand, 0.06, 9);
+const id = `mark-${hash(name)}`;
+---
+<span class="mark" aria-hidden="true">
+  <svg viewBox="0 0 100 100">
+    <clipPath id={id}><path d={outer} /></clipPath>
+    <g clip-path={`url(#${id})`}>
+      {bands.map((fill, i) => <rect x="0" width="100" y={(i * 100) / bands.length} height={100 / bands.length + 0.5} style={`fill: ${fill}`} />)}
+    </g>
+    <path d={outer} class="line" />
+    <path d={inner} class="line inner" />
+  </svg>
+  {image ? <span class="word" style={`--word: url(${image.src}); aspect-ratio: ${image.width} / ${image.height}`}></span> : <span>{mark}</span>}
+</span>
+<style>
+  .mark { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; font: 700 1.1rem var(--display); }
+  svg { position: absolute; inset: 0; width: 100%; overflow: visible; }
+  .line { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .inner { fill: var(--raised); }
+  .mark > span { position: relative; }
+  .word { width: 54%; background: var(--ink); mask: var(--word) center / contain no-repeat; }
+</style>

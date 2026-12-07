@@ -35,7 +35,7 @@ npm run prep-images  # shrink images and strip their metadata
 
 ### Photo
 
-Put it in `src/assets/profile/` and set `hero.photo` in `site.yaml` to its filename. A square crop works best. It replaces the doodled face.
+Put it in `src/assets/profile/` and set `hero.photo` in `site.yaml` to its filename. A square cutout with a transparent background works best. It sits on `--portrait` from `tokens.css`.
 
 ### Project
 
@@ -64,7 +64,7 @@ Copy a block in `publications.yaml`. Mark yourself with `me: true`. Teaser figur
 
 ### Timeline
 
-Copy a block in `path.yaml`, newest first. Logos go in `src/assets/logos/`.
+Copy a block in `path.yaml`, newest first. Each step is a fibre: `colors` fills its ring, and `logo` is a one-colour SVG from `src/assets/logos/` (initials are used without one).
 
 ### CVs
 

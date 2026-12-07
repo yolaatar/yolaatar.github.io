@@ -1,5 +1,6 @@
 ---
 import Heading from './Heading.astro';
+import Bird from './Bird.astro';
 import Icons from './Icons.astro';
 import { site, links } from '../lib/data';
 const now = new Date();
@@ -7,6 +8,7 @@ const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ye
 const email = links.find((l) => l.icon === 'email');
 ---
 <footer id="contact" aria-labelledby="contact-title">
+  <div class="wrap perch"><Bird /></div>
   <div class="wrap">
     <div class="split">
       <Heading id="contact-title" text={site.contact.title} />
@@ -20,7 +22,10 @@ const email = links.find((l) => l.icon === 'email');
   </div>
 </footer>
 <style>
-  footer { margin-top: calc(var(--section) / 2); padding-block: calc(var(--section) * 0.75) 2rem; border-top: 1px solid var(--line); }
+  footer { margin-top: calc(var(--section) * 0.75); padding-block: calc(var(--section) * 0.75) 2rem; border-top: 1px solid var(--line); }
+  footer { position: relative; }
+  .perch { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; display: flex; justify-content: end; pointer-events: none; }
+  .perch :global(button) { pointer-events: auto; }
   .text { margin-bottom: 0.6rem; font-size: 1.15rem; }
   .end { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; justify-content: space-between; margin-top: calc(var(--section) * 0.75); }
 </style>

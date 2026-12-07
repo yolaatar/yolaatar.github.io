@@ -1,0 +1,24 @@
+---
+// The bird from Youssef's signature, peeking over a line. Click it and it puts its sunglasses on.
+import { site } from '../lib/data';
+import { asset } from '../lib/images';
+const url = (file: string) => `url(${asset('bird', file)!.src})`;
+---
+<button class="bird" type="button" aria-pressed="false" aria-label={site.ui.bird} style={`--plain: ${url('glasses.svg')}; --cool: ${url('sunglasses.svg')}`}>
+  <span class="plain"></span><span class="cool"></span>
+</button>
+<style>
+  .bird { display: block; position: relative; width: clamp(6rem, 12vw, 8.5rem); aspect-ratio: 5 / 6; padding: 0; overflow: hidden; border: 0; background: none; }
+  span { position: absolute; inset: 19% 0 -19%; background: var(--ink); mask: var(--plain) center bottom / contain no-repeat; transition: translate 0.7s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  .cool { mask-image: var(--cool); visibility: hidden; }
+  .bird[aria-pressed='true'] .plain { visibility: hidden; }
+  .bird[aria-pressed='true'] .cool { visibility: visible; }
+  .bird.hiding span { translate: 0 85%; }
+</style>
+<script>
+  for (const bird of document.querySelectorAll<HTMLElement>('.bird')) {
+    bird.classList.add('hiding');
+    new IntersectionObserver(([e]) => bird.classList.toggle('hiding', !e.isIntersecting), { threshold: 0.9 }).observe(bird);
+    bird.addEventListener('click', () => bird.setAttribute('aria-pressed', String(bird.getAttribute('aria-pressed') !== 'true')));
+  }
+</script>

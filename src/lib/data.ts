@@ -16,7 +16,7 @@ export const isTodo = (value: unknown) => typeof value === 'string' && value.sta
 export const isVisible = (value: unknown) => Boolean(value) && (showTodos || !isTodo(value));
 
 export interface Link { label: string; url: string; icon?: string }
-export interface Step { dates: string; fallbackDates?: string; title: string; place: string; mark: string; logo?: string; text: string }
+export interface Step { dates: string; fallbackDates?: string; title: string; place: string; mark: string; logo?: string; colors?: string[]; text: string }
 export interface Publication {
   title: string; authors: { name: string; me?: boolean }[]; venue: string; year: number;
   status?: string; image?: string; imageAlt?: string; links: Link[]; bibtex?: string;

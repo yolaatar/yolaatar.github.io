@@ -29,6 +29,7 @@ ui:
   newsTitle: News
   comingSoon: coming soon
   lastUpdated: Last updated
+  bird: Give the bird its sunglasses
   openDrawing: "Open drawing:"
   notFoundTitle: Nothing drawn here yet
   notFoundText: This page does not exist.
@@ -41,7 +42,7 @@ hero:
   #   "Teaching machines to look closely. Drawing to do the same."
   tagline: ML researcher, startup co-founder, and someone who draws.
   # A file in src/assets/profile/
-  photo: youssef.jpg
+  photo: youssef.webp
   photoAlt: Portrait of Youssef
   doodleNote: A doodled nerve, seen end on. Run over the fibres to colour them in. My research does the same on real microscope images.
 

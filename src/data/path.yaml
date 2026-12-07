@@ -1,13 +1,15 @@
 # Timeline, newest first. Copy a block to add a step.
 #   dates: free text
-#   logo:  filename inside src/assets/logos/ (optional, initials are used otherwise)
+#   logo:   one-colour SVG lettering inside src/assets/logos/ (optional, initials are used otherwise)
+#   colors: brand colours, drawn as the ring around it (optional, stacked top to bottom)
 #   mark:  initials shown when there is no logo
 - dates: "TODO(youssef): start date, then 'to August 2027 (expected)'"
   fallbackDates: Until August 2027 (expected)
   title: M.Sc.A. (Research), Computer Engineering
   place: Polytechnique Montreal, NeuroPoly Lab (Mila)
   mark: PM
-  logo: polytechnique.png
+  logo: poly.svg
+  colors: ["#01b6ed", "#27a737", "#ff6005", "#e30613"]
   text: Resolution-agnostic segmentation of axons and myelin in electron microscopy, supervised by Prof. Julien Cohen-Adad.
 
 - dates: "TODO(youssef): Erudi start date"
@@ -15,7 +17,8 @@
   title: Co-founder
   place: Erudi
   mark: E
-  logo: erudi.png
+  logo: erudi.svg
+  colors: ["#05cc83"]
   text: An AI startup building RAG, OCR, and document processing for clients, plus an open-source desktop app.
 
 - dates: "TODO(youssef): INSA Lyon dates"
@@ -23,7 +26,8 @@
   title: Engineering degree # TODO(youssef): add the department
   place: INSA Lyon
   mark: IL
-  logo: insa-lyon.png
+  logo: insa.svg
+  colors: ["#e42618"]
   text: Double degree with Polytechnique Montreal.
 
 # An entry whose title is still a TODO is hidden from the production build.

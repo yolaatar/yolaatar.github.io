@@ -12,6 +12,7 @@
   --axon: light-dark(#2f52e0, #7f9bff);
   --axon-ink: light-dark(#2744c4, #9db2ff);
   --myelin: light-dark(#f2574a, #e8695d);
+  --portrait: #8fa8ff;
   --on-axon: light-dark(#ffffff, #13151c);
   --note: light-dark(#fff1a8, #4c4310);
 
@@ -22,7 +23,7 @@
   --step-0: 1.0625rem;
   --step-1: 1.3rem;
   --step-2: clamp(2rem, 1.6rem + 1.6vw, 2.7rem);
-  --step-3: clamp(3.2rem, 2rem + 5.6vw, 6.4rem);
+  --step-3: clamp(3.2rem, 2.2rem + 3.4vw, 5rem);
 
   --section: clamp(4.5rem, 3rem + 6vw, 8rem);
   --page: 72rem;
