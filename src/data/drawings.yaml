@@ -7,3 +7,6 @@
 - { file: asleep.jpg, title: Asleep, order: 3, alt: "Grayscale drawing of a young man asleep on a bench while a bird watches him" }
 - { file: red-sketches.jpg, title: Red sketches, date: September 2025, order: 4, alt: "Sketchbook page of men's portraits in red" }
 - { file: green-and-blue-sketches.jpg, title: Green and blue sketches, date: October 2025, order: 5, alt: "Sketchbook page of portraits in green and blue, with a blue jay and a bird-headed man in a suit" }
+- { file: if-hoodie.jpg, title: Department hoodie, date: "2025", medium: Hoodie design for INSA Lyon's computer science department, order: 2.5, alt: "A worried monkey in a desk chair typing on an old computer, next to the front and back of the purple hoodie it was printed on" }
+- { file: palm-shirt.jpg, title: Palm shirt, order: 6, alt: "Drawing of a grinning white-haired man in a palm-tree shirt sitting on a stool, hair over his eyes" }
+- { file: hanging-head.jpg, title: Hanging head, date: "2019", order: 7, alt: "Dark grayscale painting of a fist holding up a severed head with its eyes and mouth stitched shut" }
