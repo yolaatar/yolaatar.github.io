@@ -4,10 +4,11 @@
 #   image:      filename inside src/assets/publications/ (optional)
 #   links:      empty ones are hidden
 #   bibtex:     paste the entry after "bibtex: |" to get a copy button
-- title: Multi-resolution data augmentation for EM segmentation # TODO(youssef): exact title
+- title: "Robustness to Pixel-Size Shift in Electron Microscopy: Multi-Resolution Training for Axon and Myelin Segmentation" # TODO(youssef): confirm the final title
   authors:
     - { name: Youssef Laatar, me: true }
-    - { name: "TODO(youssef): co-authors" }
+    - { name: Armand Collin }
+    - { name: Julien Cohen-Adad }
   venue: MIDL
   year: 2027
   status: Submitted # TODO(youssef): confirm it has been submitted
