@@ -2,8 +2,8 @@
 # An image works without an entry here: its filename becomes its title.
 # order: lower numbers come first. date and medium are optional.
 # - { file: cat.jpg, title: Cat on a chair, alt: "Pencil sketch of a cat asleep on a chair", date: "2026", medium: Pencil, order: 1 }
-# TODO(youssef): scans or photos of your drawings
-- { file: placeholder-1.png, title: Placeholder 1, alt: Placeholder tile with a loose pencil scribble, order: 1 }
-- { file: placeholder-2.png, title: Placeholder 2, alt: Placeholder tile with a loose pencil scribble, order: 2 }
-- { file: placeholder-3.png, title: Placeholder 3, alt: Placeholder tile with a loose pencil scribble, order: 3 }
-- { file: placeholder-4.png, title: Placeholder 4, alt: Placeholder tile with a loose pencil scribble, order: 4 }
+- { file: old-man-reading.jpg, title: Old man reading, date: June 2024, order: 1, alt: "Ink sketch of an old man in glasses, seated and bent over a book, with a question mark above him" }
+- { file: chair.jpg, title: On a chair, order: 2, alt: "Digital painting of a tired-looking young man in a black suit sitting on a wooden chair" }
+- { file: asleep.jpg, title: Asleep, order: 3, alt: "Grayscale drawing of a young man asleep on a bench while a bird watches him" }
+- { file: red-sketches.jpg, title: Red sketches, date: September 2025, order: 4, alt: "Sketchbook page of men's portraits in red" }
+- { file: green-and-blue-sketches.jpg, title: Green and blue sketches, date: October 2025, order: 5, alt: "Sketchbook page of portraits in green and blue, with a blue jay and a bird-headed man in a suit" }

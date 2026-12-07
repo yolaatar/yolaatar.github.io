@@ -40,8 +40,8 @@ hero:
   #   "I teach computers to see, and I draw what I see."
   #   "Teaching machines to look closely. Drawing to do the same."
   tagline: ML researcher, startup co-founder, and someone who draws.
-  # TODO(youssef): headshot. Put it in src/assets/profile/ and write its filename here, e.g. me.jpg
-  photo: ""
+  # A file in src/assets/profile/
+  photo: youssef.jpg
   photoAlt: Portrait of Youssef
   doodleNote: A doodled nerve, seen end on. Run over the fibres to colour them in. My research does the same on real microscope images.
 

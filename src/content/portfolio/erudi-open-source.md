@@ -3,9 +3,8 @@ title: Erudi Open Source
 summary: A free desktop app that runs language models on your own machine and answers from your documents.
 order: 2
 tags: [Open source, Local LLMs, Desktop app]
-# TODO(youssef): screenshot. Put it in src/assets/covers/ and uncomment:
-# cover: ../../assets/covers/erudi-open-source.png
-# coverAlt: Describe the image
+cover: ../../assets/covers/erudi-open-source.webp
+coverAlt: "Erudi desktop app recommending language models that fit the computer"
 doodle: window # shown until there is a cover: cells, pages, window, graph, chip
 links:
   - { label: Code, url: "https://github.com/erudi-app/erudi" }

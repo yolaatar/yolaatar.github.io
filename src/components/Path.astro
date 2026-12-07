@@ -17,7 +17,7 @@ const rows = steps.map((s) => ({
   <ol role="list">
     {rows.map((s) => (
       <li>
-        <span class="mark" aria-hidden="true">{s.logoImage ? <Image src={s.logoImage} alt="" width={96} /> : s.mark}</span>
+        <span class="mark" aria-hidden="true">{s.logoImage ? <Image src={s.logoImage} alt="" widths={[104, 208, 312]} sizes="6.5rem" /> : s.mark}</span>
         <div>
           {(s.when || s.todo) && <p class="small soft">{s.when} {s.todo && <Todo text={s.todo} />}</p>}
           <h3>{isTodo(s.title) ? <Todo text={s.title} /> : s.title}</h3>
@@ -30,13 +30,15 @@ const rows = steps.map((s) => ({
 </section>
 <style>
   /* The line is a nerve fibre seen from the side: myelin sheaths, with a gap at each step. */
-  li { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: 3rem; }
+  ol { --plate: 6.5rem; }
+  @media (max-width: 30rem) { ol { --plate: 4.6rem; } }
+  li { position: relative; display: grid; grid-template-columns: var(--plate) minmax(0, 1fr); gap: 1.4rem; padding-bottom: 3rem; }
   li:last-child { padding-bottom: 0; }
-  li:not(:last-child)::before, li:not(:last-child)::after { content: ''; position: absolute; left: 1.75rem; translate: -50% 0; }
-  li:not(:last-child)::before { top: 3.5rem; bottom: 0; width: 2px; background: var(--ink); }
-  li:not(:last-child)::after { top: 4.3rem; bottom: 0.8rem; width: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--myelin); }
-  .mark { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; overflow: hidden; border: 2px solid var(--ink); border-radius: var(--wobble); background: var(--raised); font: 700 1rem var(--display); }
-  .mark :global(img) { width: 78%; height: 78%; object-fit: contain; }
+  li:not(:last-child)::before, li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--plate) / 2); translate: -50% 0; }
+  li:not(:last-child)::before { top: calc(var(--plate) * 7 / 13); bottom: 0; width: 2px; background: var(--ink); }
+  li:not(:last-child)::after { top: calc(var(--plate) * 7 / 13 + 0.8rem); bottom: 0.8rem; width: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--myelin); }
+  .mark { display: grid; place-items: center; width: var(--plate); aspect-ratio: 13 / 7; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px; background: var(--raised); font: 700 1rem var(--display); }
+  .mark :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .place { margin-block: 0.15rem 0.35rem; font-weight: 600; }
   li > div { max-width: 60ch; }
 </style>

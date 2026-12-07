@@ -3,9 +3,8 @@ title: Erudi
 summary: The AI startup I co-founded. We build document-centred AI systems for clients.
 order: 1
 tags: [Startup, RAG, OCR, Documents]
-# TODO(youssef): cover image. Put it in src/assets/covers/ and uncomment:
-# cover: ../../assets/covers/erudi.png
-# coverAlt: Describe the image
+cover: ../../assets/covers/erudi.webp
+coverAlt: "Erudi website home page: AI works better when it knows your business"
 # TODO(youssef): confirm the website link (found in the Erudi Open Source README)
 doodle: pages # shown until there is a cover: cells, pages, window, graph, chip
 links:

@@ -3,9 +3,8 @@ title: AxonDeepSeg contributions
 summary: Open-source segmentation of axons and myelin, made to work at any image resolution.
 order: 4
 tags: [Research, Segmentation, Microscopy]
-# TODO(youssef): a nice segmentation visual. Put it in src/assets/covers/ and uncomment:
-# cover: ../../assets/covers/axondeepseg.png
-# coverAlt: Describe the image
+cover: ../../assets/covers/axondeepseg.webp
+coverAlt: "Microscope image of axons beside the same image segmented, axons in blue and myelin in red"
 # TODO(youssef): links to your own pull requests or models
 links:
   - { label: Code, url: "https://github.com/axondeepseg/axondeepseg" }

@@ -28,7 +28,7 @@ const frame = blob(face.x, face.y, 102, random(9), 0.06, 10);
         <path d={outline} class="edge" />
         {fibres.map((c) => <g class:list={['fibre', { on: c.on }]}><path d={c.outer} class="m" /><path d={c.inner} class="a" /></g>)}
         <path d={ring} class="ring" />
-        <path d={frame} class="frame" />
+        {!photo && <path d={frame} class="frame" />}
         {!photo && (
           <g class="face">
             <path d="M352 372c-2-36 18-58 44-57s42 24 38 60c-3 34-18 58-41 57s-39-26-41-60Z" />

@@ -7,7 +7,7 @@
   title: M.Sc.A. (Research), Computer Engineering
   place: Polytechnique Montreal, NeuroPoly Lab (Mila)
   mark: PM
-  logo: "" # TODO(youssef): logo (optional)
+  logo: polytechnique.png
   text: Resolution-agnostic segmentation of axons and myelin in electron microscopy, supervised by Prof. Julien Cohen-Adad.
 
 - dates: "TODO(youssef): Erudi start date"
@@ -15,7 +15,7 @@
   title: Co-founder
   place: Erudi
   mark: E
-  logo: "" # TODO(youssef): logo (optional)
+  logo: erudi.png
   text: An AI startup building RAG, OCR, and document processing for clients, plus an open-source desktop app.
 
 - dates: "TODO(youssef): INSA Lyon dates"
@@ -23,7 +23,7 @@
   title: Engineering degree # TODO(youssef): add the department
   place: INSA Lyon
   mark: IL
-  logo: "" # TODO(youssef): logo (optional)
+  logo: insa-lyon.png
   text: Double degree with Polytechnique Montreal.
 
 # An entry whose title is still a TODO is hidden from the production build.

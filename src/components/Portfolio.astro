@@ -8,7 +8,7 @@ import { site } from '../lib/data';
 import { drawings, onlyPlaceholders } from '../lib/images';
 
 const t = site.portfolio;
-const sizes = '(min-width: 72rem) 21rem, (min-width: 42rem) 45vw, 92vw';
+const sizes = '(min-width: 72rem) 33rem, (min-width: 52rem) 45vw, 92vw';
 const projects = (await getCollection('portfolio', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const tiles = await Promise.all(
   drawings.map(async (d) => ({
@@ -63,7 +63,7 @@ const tiles = await Promise.all(
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 2.5rem; }
   .filters { display: none; }
   :global(.js) .filters { display: flex; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 3rem 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); gap: 3rem 2rem; }
   .card { position: relative; display: grid; align-content: start; gap: 0.45rem; }
   .frame { overflow: hidden; margin-bottom: 0.5rem; border: 2px solid var(--ink); border-radius: var(--radius); transition: translate 0.2s, box-shadow 0.2s; }
   .card:hover .frame { translate: -3px -3px; box-shadow: 5px 5px 0 var(--axon); }
