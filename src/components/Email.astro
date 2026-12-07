@@ -1,0 +1,43 @@
+---
+// The address is stored scrambled and only written into the page on click, so scrapers do not find it.
+import { site, email } from '../lib/data';
+---
+{email && (
+  <p class="email row" data-email={email}>
+    <button class="btn show" type="button">{site.ui.showEmail}</button>
+    <a class="address" hidden></a>
+    <button class="btn copy" type="button" data-copied={site.ui.copied} data-failed={site.ui.copyFailed} aria-live="polite" hidden>{site.ui.copy}</button>
+  </p>
+  <noscript><p>{site.ui.emailNoScript}</p></noscript>
+)}
+<style>
+  .email { display: none; min-height: 3rem; gap: 1rem; margin-block: 0.6rem; }
+  :global(.js) .email { display: flex; }
+  .address { font-size: 1.3rem; font-weight: 550; overflow-wrap: anywhere; }
+</style>
+<script>
+  const row = document.querySelector<HTMLElement>('[data-email]');
+  if (row) {
+    const show = row.querySelector<HTMLElement>('.show')!;
+    const link = row.querySelector<HTMLAnchorElement>('.address')!;
+    const copy = row.querySelector<HTMLElement>('.copy')!;
+    const reveal = () => {
+      const address = atob([...row.dataset.email!].reverse().join(''));
+      link.textContent = address;
+      link.href = `mailto:${address}`;
+      show.hidden = true;
+      link.hidden = copy.hidden = false;
+      link.focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'center' });
+    };
+    show.addEventListener('click', reveal);
+    for (const icon of document.querySelectorAll('[data-email-icon]')) icon.addEventListener('click', reveal);
+
+    const label = copy.textContent;
+    copy.addEventListener('click', async () => {
+      const ok = await navigator.clipboard.writeText(link.textContent!).then(() => true, () => false);
+      copy.textContent = (ok ? copy.dataset.copied : copy.dataset.failed)!;
+      setTimeout(() => (copy.textContent = label), 1600);
+    });
+  }
+</script>

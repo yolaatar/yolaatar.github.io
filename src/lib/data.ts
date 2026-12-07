@@ -15,7 +15,7 @@ export const showTodos = import.meta.env.DEV || import.meta.env.SHOW_TODOS === '
 export const isTodo = (value: unknown) => typeof value === 'string' && value.startsWith('TODO(youssef)');
 export const isVisible = (value: unknown) => Boolean(value) && (showTodos || !isTodo(value));
 
-export interface Link { label: string; url: string; icon?: string }
+export interface Link { label: string; url: string; icon?: string; hidden?: string }
 export interface Step { dates: string; fallbackDates?: string; title: string; place: string; mark: string; logo?: string; colors?: string[]; text: string }
 export interface Publication {
   title: string; authors: { name: string; me?: boolean }[]; venue: string; year: number;
@@ -45,7 +45,8 @@ export interface Site {
 }
 
 export const site = read<Site>('site');
-export const links = read<Link[]>('links').filter((l) => isVisible(l.url));
+export const links = read<Link[]>('links').filter((l) => isVisible(l.url) || l.hidden);
+export const email = links.find((l) => l.icon === 'email')?.hidden;
 export const steps = read<Step[]>('path').filter((s) => isVisible(s.title));
 export const publications = read<Publication[]>('publications').filter((p) => isVisible(p.title));
 export const news = read<NewsItem[] | null>('news') ?? [];

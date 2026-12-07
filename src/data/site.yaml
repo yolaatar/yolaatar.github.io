@@ -29,6 +29,9 @@ ui:
   newsTitle: News
   comingSoon: coming soon
   lastUpdated: Last updated
+  showEmail: Show my email
+  copy: Copy
+  emailNoScript: Turn on JavaScript to see my email address.
   swapPhoto: Swap the picture
   bird: Give the bird its sunglasses
   openDrawing: "Open drawing:"

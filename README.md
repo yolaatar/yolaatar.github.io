@@ -72,7 +72,7 @@ Put the PDFs in `public/cv/` using the filenames listed in `cv.yaml`. A button s
 
 ### Links
 
-Edit `links.yaml`. The email is written `mailto:you@example.com`.
+Edit `links.yaml`. The email is stored scrambled, so bots cannot read it on the site or in this repo. To change it, run `npm run hide-email -- you@example.com` and paste the result.
 
 ### Share image
 

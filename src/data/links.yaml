@@ -6,4 +6,5 @@
 - { icon: scholar, label: Google Scholar, url: "" } # TODO(youssef): Google Scholar URL
 - { icon: orcid, label: ORCID, url: "https://orcid.org/0009-0002-8987-3010" }
 - { icon: x, label: X, url: "" } # TODO(youssef): X/Twitter URL
-- { icon: email, label: Email, url: "" } # TODO(youssef): public email, written as mailto:you@example.com
+# The email is scrambled so that bots cannot read it. To change it: npm run hide-email -- you@example.com
+- { icon: email, label: Email, hidden: "=02bj5CbpFWbnBkchRXYhxmZlN3c19We" }

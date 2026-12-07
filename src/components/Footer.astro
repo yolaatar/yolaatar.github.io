@@ -1,11 +1,11 @@
 ---
 import Heading from './Heading.astro';
 import Bird from './Bird.astro';
+import Email from './Email.astro';
 import Icons from './Icons.astro';
-import { site, links } from '../lib/data';
+import { site, email } from '../lib/data';
 const now = new Date();
 const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Toronto' });
-const email = links.find((l) => l.icon === 'email');
 ---
 <footer id="contact" aria-labelledby="contact-title">
   <div class="wrap perch"><Bird /></div>
@@ -14,7 +14,7 @@ const email = links.find((l) => l.icon === 'email');
       <Heading id="contact-title" text={site.contact.title} />
       <div>
         <p class="text">{email ? site.contact.text : site.contact.textNoEmail}</p>
-        {email && <p class="text"><a href={email.url}>{email.url.replace('mailto:', '')}</a></p>}
+        <Email />
         <Icons />
       </div>
     </div>

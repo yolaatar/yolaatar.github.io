@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "todos": "node scripts/list-todos.mjs",
+    "hide-email": "node scripts/hide-email.mjs",
     "prep-images": "node scripts/prep-images.mjs"
   },
   "dependencies": {

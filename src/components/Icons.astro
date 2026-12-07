@@ -13,16 +13,23 @@ const paths: Record<string, string> = {
 <ul role="list">
   {links.map((l) => (
     <li>
-      <a href={l.url} aria-label={l.label} title={l.label} rel="me">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" set:html={paths[l.icon ?? ''] ?? ''} />
-      </a>
+      {l.hidden ? (
+        <button type="button" class="icon email-icon" data-email-icon aria-label={l.label} title={l.label}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" set:html={paths[l.icon ?? ''] ?? ''} />
+        </button>
+      ) : (
+        <a class="icon" href={l.url} aria-label={l.label} title={l.label} rel="me">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" set:html={paths[l.icon ?? ''] ?? ''} />
+        </a>
+      )}
     </li>
   ))}
 </ul>
 <style>
   ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
   ul[role] { margin-left: -0.6rem; }
-  a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; color: var(--ink); transition: color 0.15s; }
-  a:hover { color: var(--axon-ink); }
+  .icon { padding: 0; border: 0; background: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; color: var(--ink); transition: color 0.15s; }
+  :global(html:not(.js)) .email-icon { display: none; }
+  .icon:hover { color: var(--axon-ink); }
   svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 </style>
