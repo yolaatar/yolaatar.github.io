@@ -1,8 +1,9 @@
 # Icon links shown in the hero and in the footer, in this order.
-# A link whose url is empty is hidden. Icons: github, linkedin, scholar, orcid, x, email
+# A link whose url is empty is hidden. Icons: github, linkedin, mila, scholar, orcid, x, email
 - { icon: github, label: GitHub, url: "https://github.com/yolaatar" }
-- { icon: linkedin, label: LinkedIn, url: "" } # TODO(youssef): LinkedIn URL
+- { icon: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/yolaatar/" }
+- { icon: mila, label: Mila profile, url: "https://mila.quebec/en/directory/youssef-laatar" }
 - { icon: scholar, label: Google Scholar, url: "" } # TODO(youssef): Google Scholar URL
-- { icon: orcid, label: ORCID, url: "" } # TODO(youssef): ORCID URL
+- { icon: orcid, label: ORCID, url: "https://orcid.org/0009-0002-8987-3010" }
 - { icon: x, label: X, url: "" } # TODO(youssef): X/Twitter URL
 - { icon: email, label: Email, url: "" } # TODO(youssef): public email, written as mailto:you@example.com
