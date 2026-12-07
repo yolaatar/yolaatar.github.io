@@ -29,7 +29,7 @@ export interface Site {
   name: string; description: string; location: string;
   nav: { id: string; label: string }[];
   ui: Record<string, string>;
-  hero: { greeting: string; tagline: string; photo: string; photoAlt: string; doodleNote: string };
+  hero: { greeting: string; tagline: string; photo: string; photoAlt: string; hoverPhoto?: string; hoverPhotoAlt?: string; doodleNote: string };
   about: Titled & {
     bio: string[]; phd: { show: boolean; text: string };
     likesTitle: string; likes: { icon: string; title: string; text: string }[];

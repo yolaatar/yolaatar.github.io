@@ -35,7 +35,7 @@ npm run prep-images  # shrink images and strip their metadata
 
 ### Photo
 
-Put it in `src/assets/profile/` and set `hero.photo` in `site.yaml` to its filename. A square cutout with a transparent background works best. It sits on `--portrait` from `tokens.css`.
+Put it in `src/assets/profile/` and set `hero.photo` in `site.yaml` to its filename. Use a square picture, since it is shown in a circle. `hero.hoverPhoto` is the second picture that appears on hover; a click brings the first one back.
 
 ### Project
 

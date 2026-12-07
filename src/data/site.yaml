@@ -29,6 +29,7 @@ ui:
   newsTitle: News
   comingSoon: coming soon
   lastUpdated: Last updated
+  swapPhoto: Swap the picture
   bird: Give the bird its sunglasses
   openDrawing: "Open drawing:"
   notFoundTitle: Nothing drawn here yet
@@ -44,6 +45,10 @@ hero:
   # A file in src/assets/profile/
   photo: youssef.webp
   photoAlt: Portrait of Youssef
+  # Second picture, shown when the photo is hovered or tapped. Leave empty to turn it off.
+  # TODO(youssef): replace this stand-in (your "On a chair" drawing) with the picture you want
+  hoverPhoto: hover.webp
+  hoverPhotoAlt: Drawing of a tired-looking young man in a suit
   doodleNote: A doodled nerve, seen end on. Run over the fibres to colour them in. My research does the same on real microscope images.
 
 about:
